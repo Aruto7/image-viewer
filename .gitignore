@@ -1,0 +1,6 @@
+/target
+/dist
+/assets/icon.ico
+/image-viewer.exe
+build-log.txt
+*.zip

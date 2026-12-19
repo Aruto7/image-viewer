@@ -1,0 +1,33 @@
+[package]
+name = "image-viewer"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+description = "Fast, lightweight image viewer for Windows with crop and pen tools"
+license = "MIT"
+readme = "README.md"
+keywords = ["image-viewer", "photos", "egui", "windows"]
+
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
+image = { version = "0.25.5", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff", "ico", "tga", "dds", "pnm", "qoi", "hdr", "exr", "ff"] }
+resvg = { version = "0.45", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+psd = "0.3"
+rfd = "0.15"
+trash = "5"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Win32_Foundation", "Win32_Graphics_Imaging", "Win32_System_Com", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Time"] }
+
+[build-dependencies]
+image = { version = "0.25.5", default-features = false, features = ["png", "ico"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
